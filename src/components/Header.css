@@ -1,0 +1,192 @@
+/* Header Styles - Modern Design */
+.app-header {
+  background: #ffffff;
+  border-bottom: 2px solid #e9edf0;
+  padding: 16px 32px;
+  box-shadow: 0 4px 20px rgba(44, 62, 80, 0.08);
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-family: 'Inter', 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.header-left h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: inherit;
+  letter-spacing: -0.5px;
+}
+
+.header-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.header-center .ant-space {
+  background: #f4f6f8;
+  padding: 16px 24px;
+  border-radius: 1rem;
+  box-shadow: 0 8px 25px rgba(44, 62, 80, 0.1);
+  border: 2px solid #e9edf0;
+  transition: all 0.3s ease;
+}
+
+.header-center .ant-space:hover {
+  border-color: #667eea;
+  box-shadow: 0 12px 35px rgba(44, 62, 80, 0.15);
+}
+
+.header-center .ant-select {
+  min-width: 120px;
+}
+
+.header-center .ant-select .ant-select-selector {
+  border-radius: 1rem !important;
+  border: 2px solid #e9edf0 !important;
+  background: #ffffff !important;
+  transition: all 0.3s ease !important;
+}
+
+.header-center .ant-select .ant-select-selector:hover {
+  border-color: #667eea !important;
+}
+
+.header-center .ant-select .ant-select-selector:focus,
+.header-center .ant-select.ant-select-focused .ant-select-selector {
+  border-color: #667eea !important;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1) !important;
+}
+
+.header-center .ant-picker {
+  border-radius: 1rem !important;
+  border: 2px solid #e9edf0 !important;
+  background: #ffffff !important;
+  padding: 8px 16px !important;
+  height: auto !important;
+  transition: all 0.3s ease !important;
+}
+
+.header-center .ant-picker:hover {
+  border-color: #667eea !important;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2) !important;
+}
+
+.header-center .ant-picker:focus {
+  border-color: #667eea !important;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1) !important;
+}
+
+/* Header Right Button Styles */
+.header-right .ant-btn {
+  transition: all 0.3s ease !important;
+  font-family: 'Inter', 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+.header-user-btn:hover {
+  background: rgba(102, 126, 234, 0.1) !important;
+  border-color: #667eea !important;
+  color: #667eea !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.25) !important;
+}
+
+.header-logout-btn:hover {
+  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4) !important;
+}
+
+.header-logout-btn:active {
+  transform: translateY(0) !important;
+}
+
+.header-user-btn:active {
+  transform: translateY(0) !important;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+.header-right .ant-btn {
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 25px;
+  padding: 8px 16px;
+  height: auto;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.header-right .ant-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.header-right .ant-btn:focus {
+  color: white;
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .app-header {
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+  
+  .header-left h1 {
+    font-size: 1.5rem;
+  }
+  
+  .header-center {
+    order: 2;
+    max-width: 100%;
+  }
+  
+  .header-center .ant-space {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .header-right {
+    order: 1;
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-center .ant-space {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .header-center .ant-select,
+  .header-center .ant-picker {
+    width: 100%;
+  }
+}

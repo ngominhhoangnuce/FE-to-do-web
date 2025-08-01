@@ -1,0 +1,231 @@
+/* Task Form Styles - Modern Design */
+.task-form {
+  padding: 20px 0;
+  font-family: 'Inter', 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.form-row .form-group {
+  margin-bottom: 0;
+}
+
+/* Input Styles */
+.task-form .ant-input,
+.task-form .ant-input-number,
+.task-form .ant-select-selector,
+.task-form .ant-picker {
+  border-radius: 1rem !important;
+  border: 2px solid #e9edf0 !important;
+  padding: 12px 16px !important;
+  font-family: inherit !important;
+  transition: all 0.3s ease !important;
+  background: #ffffff !important;
+  height: auto !important;
+  min-height: 48px !important;
+}
+
+.task-form .ant-input:focus,
+.task-form .ant-input-number:focus,
+.task-form .ant-select-focused .ant-select-selector,
+.task-form .ant-picker:focus {
+  border-color: #667eea !important;
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1) !important;
+}
+
+.task-form .ant-input:hover,
+.task-form .ant-input-number:hover,
+.task-form .ant-select:hover .ant-select-selector,
+.task-form .ant-picker:hover {
+  border-color: #667eea !important;
+}
+
+/* TextArea specific */
+.task-form .ant-input.ant-input-textarea {
+  min-height: 120px !important;
+  padding: 16px !important;
+  line-height: 1.6 !important;
+}
+
+/* Select specific */
+.task-form .ant-select-selection-item {
+  color: #2c3e50 !important;
+  font-weight: 500 !important;
+}
+
+.task-form .ant-select-arrow {
+  color: #6b7280 !important;
+}
+
+/* InputNumber specific */
+.task-form .ant-input-number-input {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.task-form .ant-input-number-handler-wrap {
+  border-radius: 0 1rem 1rem 0 !important;
+  border-left: 2px solid #e9edf0 !important;
+}
+
+.task-form .ant-input-number-handler {
+  border: none !important;
+  background: #f4f6f8 !important;
+}
+
+.task-form .ant-input-number-handler:hover {
+  background: #667eea !important;
+  color: white !important;
+}
+
+/* TimePicker specific */
+.task-form .ant-picker-input > input {
+  color: #2c3e50 !important;
+  font-weight: 500 !important;
+}
+
+.task-form .ant-picker-suffix {
+  color: #6b7280 !important;
+}
+
+/* Modal styling */
+.ant-modal-header {
+  border-bottom: 2px solid #e9edf0 !important;
+  background: linear-gradient(90deg, #f4f6f8, #ffffff) !important;
+  border-radius: 1rem 1rem 0 0 !important;
+  padding: 20px 24px !important;
+}
+
+.ant-modal-title {
+  color: #2c3e50 !important;
+  font-weight: 700 !important;
+  font-size: 20px !important;
+  font-family: 'Inter', 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+.ant-modal-content {
+  border-radius: 1rem !important;
+  overflow: hidden !important;
+  box-shadow: 0 20px 60px rgba(44, 62, 80, 0.15) !important;
+}
+
+.ant-modal-body {
+  padding: 24px !important;
+}
+
+.ant-modal-footer {
+  border-top: 2px solid #e9edf0 !important;
+  padding: 16px 24px !important;
+  background: #f4f6f8 !important;
+}
+
+.ant-modal-footer .ant-btn {
+  border-radius: 1rem !important;
+  font-weight: 600 !important;
+  font-family: inherit !important;
+  padding: 8px 24px !important;
+  height: auto !important;
+  min-height: 40px !important;
+}
+
+.ant-modal-footer .ant-btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3) !important;
+}
+
+.ant-modal-footer .ant-btn-primary:hover {
+  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4) !important;
+}
+
+.ant-modal-footer .ant-btn-default {
+  background: #ffffff !important;
+  border: 2px solid #e9edf0 !important;
+  color: #2c3e50 !important;
+}
+
+.ant-modal-footer .ant-btn-default:hover {
+  border-color: #667eea !important;
+  color: #667eea !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2) !important;
+}
+
+/* Required field indicator */
+.form-group label::after {
+  content: '';
+}
+
+.form-group label[data-required]::after {
+  content: ' *';
+  color: #f44336;
+  font-weight: bold;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .ant-modal {
+    margin: 16px !important;
+  }
+  
+  .task-form .ant-input,
+  .task-form .ant-input-number,
+  .task-form .ant-select-selector,
+  .task-form .ant-picker {
+    min-height: 44px !important;
+    padding: 10px 14px !important;
+  }
+  
+  .task-form .ant-input.ant-input-textarea {
+    min-height: 100px !important;
+    padding: 14px !important;
+  }
+}
+
+/* Focus states for accessibility */
+.task-form .ant-input:focus-visible,
+.task-form .ant-input-number:focus-visible,
+.task-form .ant-picker:focus-visible {
+  outline: 2px solid #667eea !important;
+  outline-offset: 2px !important;
+}
+
+/* Validation styles */
+.task-form .ant-form-item-has-error .ant-input,
+.task-form .ant-form-item-has-error .ant-input-number,
+.task-form .ant-form-item-has-error .ant-select-selector,
+.task-form .ant-form-item-has-error .ant-picker {
+  border-color: #f44336 !important;
+  box-shadow: 0 0 0 4px rgba(244, 67, 54, 0.1) !important;
+}
+
+.task-form .ant-form-item-explain-error {
+  color: #f44336 !important;
+  font-weight: 500 !important;
+  margin-top: 4px !important;
+}

@@ -1,0 +1,202 @@
+/* Sidebar Styles - Modern Design */
+.sidebar {
+  background: #ffffff;
+  border-right: 1px solid #e9edf0;
+  padding: 24px;
+  min-height: 100vh;
+  width: 320px;
+  box-shadow: 4px 0 20px rgba(44, 62, 80, 0.08);
+  transition: all 0.3s ease;
+  font-family: 'Inter', 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.sidebar.collapsed {
+  width: 80px;
+  padding: 24px 16px;
+}
+
+.sidebar-header {
+  margin-bottom: 24px;
+}
+
+.sidebar-header .ant-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 1rem;
+  height: 48px;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.sidebar-header .ant-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+}
+
+.sidebar-header .ant-btn:focus {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Menu styling */
+.sidebar .ant-menu {
+  background: transparent;
+  border: none;
+  margin-bottom: 24px;
+  font-family: inherit;
+}
+
+.sidebar .ant-menu-item {
+  border-radius: 1rem;
+  margin: 8px 0;
+  padding: 16px 20px;
+  height: auto;
+  line-height: 1.5;
+  transition: all 0.3s ease;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.sidebar .ant-menu-item:hover {
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+  color: #667eea;
+  transform: translateX(4px);
+}
+
+.sidebar .ant-menu-item-selected {
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+  color: #667eea;
+  font-weight: 600;
+  transform: translateX(4px);
+}
+
+.sidebar .ant-menu-item-selected::after {
+  border-right-color: #667eea;
+  border-right-width: 4px;
+  border-radius: 2px;
+}
+
+.sidebar .ant-menu-item .anticon {
+  font-size: 18px;
+  margin-right: 12px;
+}
+
+/* Calendar styling */
+.sidebar-calendar {
+  background: #f4f6f8;
+  border-radius: 1rem;
+  padding: 20px;
+  box-shadow: 0 8px 25px rgba(44, 62, 80, 0.1);
+  border: 1px solid #e9edf0;
+}
+
+.sidebar-calendar .ant-picker-calendar {
+  background: transparent;
+}
+
+.sidebar-calendar .ant-picker-calendar-header {
+  border-bottom: 1px solid #e9edf0;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+
+.sidebar-calendar .ant-picker-cell {
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.sidebar-calendar .ant-picker-cell:hover {
+  background: rgba(102, 126, 234, 0.1);
+  transform: scale(1.05);
+}
+
+.sidebar-calendar .ant-picker-cell-selected {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.sidebar-calendar .ant-picker-cell-selected .ant-picker-cell-inner {
+  color: white;
+  font-weight: 600;
+}
+
+.sidebar-calendar .ant-picker-today .ant-picker-cell-inner {
+  color: #667eea;
+  font-weight: 600;
+  border: 2px solid #667eea;
+  border-radius: 0.5rem;
+}
+
+/* Collapsed state adjustments */
+.sidebar.collapsed .sidebar-calendar {
+  display: none;
+}
+
+.sidebar.collapsed .ant-menu-item {
+  padding: 16px 12px;
+  text-align: center;
+  border-radius: 1rem;
+}
+
+.sidebar.collapsed .ant-menu-item .anticon {
+  margin-right: 0;
+  font-size: 20px;
+}
+
+.sidebar.collapsed .ant-menu-item-title {
+  display: none;
+}
+
+/* Toggle button for collapse */
+.sidebar-toggle {
+  position: absolute;
+  top: 50%;
+  right: -12px;
+  transform: translateY(-50%);
+  background: #ffffff;
+  border: 2px solid #e9edf0;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(44, 62, 80, 0.1);
+}
+
+.sidebar-toggle:hover {
+  background: #667eea;
+  border-color: #667eea;
+  color: white;
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1001;
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    box-shadow: 8px 0 30px rgba(44, 62, 80, 0.15);
+  }
+  
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  
+  .sidebar.collapsed {
+    width: 280px;
+    padding: 24px;
+  }
+}
