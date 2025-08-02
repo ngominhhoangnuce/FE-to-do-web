@@ -1,201 +1,119 @@
-import React, { useState } from 'react';
-import { DatePicker, Select, Button, Space, message } from 'antd';
-import { CalendarOutlined, UserOutlined, LogoutOutlined, MailOutlined, ClockCircleOutlined } from '@ant-design/icons';
-import { HeaderProps, ViewMode } from '../types';
-import EmailService from '../services/emailService';
-import EmailTestModal from './EmailTestModal';
-import ScheduleEmailModal from './ScheduleEmailModal';
-import dayjs from 'dayjs';
+import React from 'react';
+import { Layout, Typography, Dropdown, Button, Space } from 'antd';
+import { 
+  UserOutlined, 
+  SettingOutlined, 
+  LogoutOutlined, 
+  CalendarOutlined,
+  AppstoreOutlined,
+  ContainerOutlined 
+} from '@ant-design/icons';
 import './Header.css';
 
-const { Option } = Select;
+const { Header: AntHeader } = Layout;
+const { Title } = Typography;
+
+interface HeaderProps {
+  user?: any;
+  onLogout?: () => void;
+  onViewModeChange?: (viewMode: any) => void;
+  currentViewMode?: any;
+  selectedDate?: string;
+  onDateChange?: (date: string) => void;
+  tasks?: any[];
+}
 
 const Header: React.FC<HeaderProps> = ({ 
+  user, 
+  onLogout, 
   onViewModeChange, 
-  currentViewMode, 
-  selectedDate, 
+  currentViewMode = 'day',
+  selectedDate,
   onDateChange,
-  onLogout,
   tasks = []
 }) => {
-  const [isEmailSending, setIsEmailSending] = useState(false);
-  const [showEmailTest, setShowEmailTest] = useState(false);
-  const [showScheduleModal, setShowScheduleModal] = useState(false);
-
-  const handleDateChange = (date: dayjs.Dayjs | null) => {
-    if (date) {
-      onDateChange(date.format('YYYY-MM-DD'));
-    }
-  };
-
-  const handleSendDailyReport = async () => {
-    setIsEmailSending(true);
-    try {
-      const success = await EmailService.sendDailyTaskReport(tasks, selectedDate);
-      if (success) {
-        message.success('✅ Đã gửi báo cáo hàng ngày tới email của bạn!');
-      } else {
-        message.error('❌ Có lỗi xảy ra khi gửi email. Vui lòng thử lại!');
-      }
-    } catch (error) {
-      message.error('❌ Có lỗi xảy ra khi gửi email. Vui lòng thử lại!');
-    } finally {
-      setIsEmailSending(false);
-    }
-  };
-
-  const getDatePickerFormat = () => {
-    switch (currentViewMode) {
-      case 'year':
-        return 'YYYY';
-      case 'month':
-        return 'MM/YYYY';
-      default:
-        return 'DD/MM/YYYY';
-    }
-  };
-
-  const getDatePickerPicker = (): 'date' | 'month' | 'year' => {
-    switch (currentViewMode) {
-      case 'year':
-        return 'year';
-      case 'month':
-        return 'month';
-      default:
-        return 'date';
-    }
-  };
+  const userMenuItems = [
+    {
+      key: 'settings',
+      icon: <SettingOutlined />,
+      label: 'Cài đặt',
+    },
+    {
+      type: 'divider' as const,
+    },
+    {
+      key: 'logout',
+      icon: <LogoutOutlined />,
+      label: 'Đăng xuất',
+      onClick: onLogout,
+    },
+  ];
 
   return (
-    <header className="app-header">
-      <div className="header-left">
-        <h1>
-          <CalendarOutlined />
-          Todo Manager
-        </h1>
-      </div>
+    <AntHeader className="app-header">
+      <div className="header-content">
+        <div className="header-left">
+          <Title level={3} className="app-title">
+            📝 Note Todo
+          </Title>
+        </div>
 
-      <div className="header-center">
-        <Space size="middle">
-          <Select
-            value={currentViewMode}
-            onChange={(value: ViewMode) => onViewModeChange(value)}
-            style={{ width: 120 }}
-          >
-            <Option value="day">Ngày</Option>
-            <Option value="month">Tháng</Option>
-            <Option value="year">Năm</Option>
-          </Select>
+        <div className="header-right">
+          <Space size="small" className="header-controls">
+            <div className="view-mode-buttons">
+              <Button.Group>
+                <Button
+                  type={currentViewMode === 'day' ? 'primary' : 'default'}
+                  icon={<CalendarOutlined />}
+                  onClick={() => onViewModeChange?.('day')}
+                  className="view-mode-btn"
+                  size="middle"
+                >
+                  Ngày
+                </Button>
+                
+                <Button
+                  type={currentViewMode === 'month' ? 'primary' : 'default'}
+                  icon={<AppstoreOutlined />}
+                  onClick={() => onViewModeChange?.('month')}
+                  className="view-mode-btn"
+                  size="middle"
+                >
+                  Tháng
+                </Button>
 
-          <DatePicker
-            value={dayjs(selectedDate)}
-            onChange={handleDateChange}
-            format={getDatePickerFormat()}
-            picker={getDatePickerPicker()}
-            allowClear={false}
-          />
-        </Space>
-      </div>
+                <Button
+                  type={currentViewMode === 'year' ? 'primary' : 'default'}
+                  icon={<ContainerOutlined />}
+                  onClick={() => onViewModeChange?.('year')}
+                  className="view-mode-btn"
+                  size="middle"
+                >
+                  Năm
+                </Button>
+              </Button.Group>
+            </div>
 
-      <div className="header-right">
-        <Space size="large">
-          <Button 
-            type="default"
-            size="large"
-            icon={<ClockCircleOutlined />}
-            onClick={() => setShowScheduleModal(true)}
-            className="header-schedule-btn"
-            style={{
-              borderRadius: '1rem',
-              padding: '8px 20px',
-              height: 'auto',
-              fontWeight: 600,
-              background: 'linear-gradient(135deg, #8b5cf6, #7c3aed)',
-              border: 'none',
-              color: '#ffffff',
-              boxShadow: '0 4px 15px rgba(139, 92, 246, 0.3)'
-            }}
-          >
-            Hẹn giờ
-          </Button>
-          <Button 
-            type="default"
-            size="large"
-            icon={<MailOutlined />}
-            loading={isEmailSending}
-            onClick={handleSendDailyReport}
-            className="header-email-btn"
-            style={{
-              borderRadius: '1rem',
-              padding: '8px 20px',
-              height: 'auto',
-              fontWeight: 600,
-              background: 'linear-gradient(135deg, #10b981, #059669)',
-              border: 'none',
-              color: '#ffffff',
-              boxShadow: '0 4px 15px rgba(16, 185, 129, 0.3)'
-            }}
-            onDoubleClick={() => setShowEmailTest(true)}
-          >
-            {isEmailSending ? 'Đang gửi...' : 'Gửi báo cáo'}
-          </Button>
-          <Button 
-            type="default"
-            size="large"
-            icon={<UserOutlined />}
-            className="header-user-btn"
-            style={{
-              borderRadius: '1rem',
-              padding: '8px 20px',
-              height: 'auto',
-              fontWeight: 600,
-              background: '#f4f6f8',
-              border: '2px solid #e9edf0',
-              color: '#2c3e50'
-            }}
-          >
-            Hoang
-          </Button>
-          <Button 
-            type="primary"
-            size="large"
-            icon={<LogoutOutlined />}
-            className="header-logout-btn"
-            style={{
-              borderRadius: '1rem',
-              padding: '8px 20px',
-              height: 'auto',
-              fontWeight: 600,
-              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-              border: 'none',
-              boxShadow: '0 4px 15px rgba(102, 126, 234, 0.3)'
-            }}
-            onClick={() => {
-              if (onLogout) {
-                onLogout();
-              } else {
-                localStorage.removeItem('currentUser');
-                window.location.reload();
-              }
-            }}
-          >
-            Đăng xuất
-          </Button>
-        </Space>
+            {user && (
+              <Dropdown
+                menu={{ items: userMenuItems }}
+                trigger={['click']}
+                placement="bottomRight"
+              >
+                <Button
+                  type="text"
+                  icon={<UserOutlined />}
+                  className="user-button"
+                  size="middle"
+                >
+                  {user.name || user.email || 'User'}
+                </Button>
+              </Dropdown>
+            )}
+          </Space>
+        </div>
       </div>
-      
-      <EmailTestModal 
-        visible={showEmailTest}
-        onClose={() => setShowEmailTest(false)}
-      />
-      
-      <ScheduleEmailModal
-        visible={showScheduleModal}
-        onClose={() => setShowScheduleModal(false)}
-        tasks={tasks}
-        selectedDate={selectedDate}
-      />
-    </header>
+    </AntHeader>
   );
 };
 

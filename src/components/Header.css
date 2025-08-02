@@ -1,11 +1,10 @@
 /* Header Styles - Modern Design */
 .app-header {
-  background: #ffffff;
-  border-bottom: 2px solid #e9edf0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-bottom: none;
   padding: 16px 32px;
-  box-shadow: 0 4px 20px rgba(44, 62, 80, 0.08);
+  box-shadow: 0 4px 20px rgba(44, 62, 80, 0.15);
   backdrop-filter: blur(20px);
-  background: rgba(255, 255, 255, 0.95);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -13,21 +12,20 @@
   top: 0;
   z-index: 1000;
   font-family: 'Inter', 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 70px;
 }
 
 .header-left h1 {
   margin: 0;
   font-size: 28px;
   font-weight: 700;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: white;
   display: flex;
   align-items: center;
   gap: 12px;
   font-family: inherit;
   letter-spacing: -0.5px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .header-center {
@@ -93,100 +91,264 @@
 }
 
 /* Header Right Button Styles */
-.header-right .ant-btn {
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.view-mode-buttons {
+  display: flex;
+  align-items: center;
+}
+
+.view-mode-buttons .ant-btn-group {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 2px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.view-mode-buttons .ant-btn-group .ant-btn {
+  height: 36px !important;
+  padding: 4px 16px !important;
+  border: none !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
   transition: all 0.3s ease !important;
-  font-family: 'Inter', 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  border-radius: 8px !important;
+  margin: 2px !important;
 }
 
-.header-user-btn:hover {
-  background: rgba(102, 126, 234, 0.1) !important;
-  border-color: #667eea !important;
+.view-mode-buttons .ant-btn-group .ant-btn-default {
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.view-mode-buttons .ant-btn-group .ant-btn-default:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: white !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.view-mode-buttons .ant-btn-group .ant-btn-primary {
+  background: rgba(255, 255, 255, 0.9) !important;
   color: #667eea !important;
-  transform: translateY(-2px) !important;
-  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.25) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
 }
 
-.header-logout-btn:hover {
-  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%) !important;
-  transform: translateY(-2px) !important;
-  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4) !important;
+.view-mode-buttons .ant-btn-group .ant-btn-primary:hover {
+  background: white !important;
+  color: #5a67d8 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
 }
 
-.header-logout-btn:active {
-  transform: translateY(0) !important;
+.user-button {
+  height: 36px !important;
+  padding: 4px 16px !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  transition: all 0.3s ease !important;
+  backdrop-filter: blur(10px) !important;
 }
 
-.header-user-btn:active {
-  transform: translateY(0) !important;
+.user-button:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  color: white !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.user-button:focus {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+  color: white !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Task Stats Styles */
+.task-stats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin-right: 8px;
+}
+
+.stat-item {
+  color: white;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-item strong {
+  font-weight: 600;
+  font-family: 'Inter', 'Poppins', 'Roboto', sans-serif;
+}
+
+/* Task Stats Styling */
+.task-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.task-stats .ant-space {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.task-stats .ant-badge {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 500;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.task-stats .ant-badge .ant-badge-count {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #667eea !important;
+  border: none !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  min-width: 22px !important;
+  height: 22px !important;
+  line-height: 22px !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+  border-radius: 11px !important;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.header-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  margin: 0 32px;
 }
 
 .header-right {
   display: flex;
   align-items: center;
+  flex: 0 0 auto;
 }
 
-.header-right .ant-btn {
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 25px;
-  padding: 8px 16px;
-  height: auto;
-  font-weight: 500;
-  backdrop-filter: blur(10px);
-  background: rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
-.header-right .ant-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.5);
-  color: white;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.header-right .ant-btn:focus {
-  color: white;
-  border-color: rgba(255, 255, 255, 0.5);
-  background: rgba(255, 255, 255, 0.2);
+@media (max-width: 768px) {
+  .task-stats {
+    display: none;
+  }
 }
 
 /* Mobile responsive */
 @media (max-width: 768px) {
   .app-header {
+    padding: 12px 16px;
+    min-height: auto;
+  }
+
+  .header-content {
     flex-direction: column;
     gap: 12px;
-    padding: 16px;
+    align-items: stretch;
   }
   
-  .header-left h1 {
-    font-size: 1.5rem;
-  }
-  
-  .header-center {
-    order: 2;
-    max-width: 100%;
-  }
-  
-  .header-center .ant-space {
-    width: 100%;
+  .header-left,
+  .header-center,
+  .header-right {
+    flex: none;
     justify-content: center;
   }
   
+  .header-left .app-title {
+    font-size: 1.3rem !important;
+    text-align: center;
+  }
+
+  .header-center {
+    margin: 0;
+    order: 2;
+  }
+
   .header-right {
-    order: 1;
-    align-self: flex-end;
+    order: 3;
+    justify-content: center;
+  }
+
+  .task-stats .ant-space {
+    padding: 6px 16px;
+  }
+
+  .view-mode-buttons .ant-btn-group .ant-btn {
+    padding: 4px 12px !important;
+    font-size: 13px !important;
+  }
+
+  .user-button {
+    margin-top: 8px;
   }
 }
 
 @media (max-width: 480px) {
-  .header-center .ant-space {
-    flex-direction: column;
-    gap: 8px;
+  .view-mode-buttons .ant-btn-group .ant-btn {
+    padding: 4px 8px !important;
+    font-size: 12px !important;
   }
-  
-  .header-center .ant-select,
-  .header-center .ant-picker {
-    width: 100%;
+
+  .view-mode-buttons .ant-btn-group .ant-btn .anticon {
+    margin-right: 4px !important;
+  }
+
+  .task-stats .ant-badge {
+    font-size: 12px !important;
+  }
+
+  .task-stats .ant-badge .ant-badge-count {
+    font-size: 11px !important;
+    min-width: 18px !important;
+    height: 18px !important;
+    line-height: 18px !important;
   }
 }

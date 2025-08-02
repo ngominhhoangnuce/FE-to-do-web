@@ -13,6 +13,41 @@ import {
   MainContent
 } from './components';
 
+// Error boundary component
+class ErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { hasError: boolean; error?: Error }
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError(error: Error) {
+    return { hasError: true, error };
+  }
+
+  componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+    console.error('App Error Boundary caught an error:', error, errorInfo);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div style={{ padding: '20px', textAlign: 'center' }}>
+          <h2>Oops! Something went wrong.</h2>
+          <p>Please refresh the page or contact support if the problem persists.</p>
+          <button onClick={() => window.location.reload()}>
+            Refresh Page
+          </button>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
+
 function App(): React.ReactElement {
   // Authentication state
   const [user, setUser] = useState<string | null>(null);
@@ -187,51 +222,53 @@ function App(): React.ReactElement {
   };
 
   return (
-    <div className="app">
-      <Header
-        onViewModeChange={setViewMode}
-        currentViewMode={viewMode}
-        selectedDate={selectedDate}
-        onDateChange={setSelectedDate}
-        onLogout={handleLogout}
-        tasks={tasks}
-      />
-      
-      <div className="app-layout">
-        <Sidebar
-          onAddTask={handleShowTaskForm}
+    <ErrorBoundary>
+      <div className="app">
+        <Header
+          onViewModeChange={setViewMode}
+          currentViewMode={viewMode}
           selectedDate={selectedDate}
-          onDateSelect={setSelectedDate}
-          viewMode={viewMode}
-          activeTab={activeTab}
-          onTabChange={setActiveTab}
-          isCollapsed={isCollapsed}
-          onToggleCollapse={() => setIsCollapsed(!isCollapsed)}
+          onDateChange={setSelectedDate}
+          onLogout={handleLogout}
+          tasks={tasks}
         />
         
-        <MainContent
-          tasks={getFilteredTasks()}
-          allTasks={tasks}
-          selectedDate={selectedDate}
-          viewMode={viewMode}
-          activeTab={activeTab}
-          onTabChange={setActiveTab}
-          searchTerm={searchTerm}
-          onSearchChange={setSearchTerm}
-          filter={filter}
-          onFilterChange={setFilter}
-          sortBy={sortBy}
-          onSortChange={setSortBy}
-          onTaskUpdate={handleUpdateTask}
-          onTaskDelete={handleDeleteTask}
-          onTaskEdit={handleEditTask}
-          editingTask={editingTask}
-          isTaskFormVisible={isTaskFormVisible}
-          onTaskFormSubmit={handleTaskFormSubmit}
-          onTaskFormCancel={handleTaskFormCancel}
-        />
+        <div className="app-layout">
+          <Sidebar
+            onAddTask={handleShowTaskForm}
+            selectedDate={selectedDate}
+            onDateSelect={setSelectedDate}
+            viewMode={viewMode}
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+            isCollapsed={isCollapsed}
+            onToggleCollapse={() => setIsCollapsed(!isCollapsed)}
+          />
+          
+          <MainContent
+            tasks={getFilteredTasks()}
+            allTasks={tasks}
+            selectedDate={selectedDate}
+            viewMode={viewMode}
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+            searchTerm={searchTerm}
+            onSearchChange={setSearchTerm}
+            filter={filter}
+            onFilterChange={setFilter}
+            sortBy={sortBy}
+            onSortChange={setSortBy}
+            onTaskUpdate={handleUpdateTask}
+            onTaskDelete={handleDeleteTask}
+            onTaskEdit={handleEditTask}
+            editingTask={editingTask}
+            isTaskFormVisible={isTaskFormVisible}
+            onTaskFormSubmit={handleTaskFormSubmit}
+            onTaskFormCancel={handleTaskFormCancel}
+          />
+        </div>
       </div>
-    </div>
+    </ErrorBoundary>
   );
 }
 

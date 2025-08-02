@@ -1,8 +1,7 @@
 import React from 'react';
-import { Menu, Button, Calendar } from 'antd';
+import { Menu, Button } from 'antd';
 import { PlusOutlined, DashboardOutlined, UnorderedListOutlined } from '@ant-design/icons';
 import { SidebarProps } from '../types';
-import dayjs from 'dayjs';
 import './Sidebar.css';
 
 const Sidebar: React.FC<SidebarProps> = ({ 
@@ -15,10 +14,6 @@ const Sidebar: React.FC<SidebarProps> = ({
   isCollapsed,
   onToggleCollapse
 }) => {
-  const handleDateSelect = (date: dayjs.Dayjs) => {
-    onDateSelect(date.format('YYYY-MM-DD'));
-  };
-
   const menuItems = [
     {
       key: 'reviewapp',

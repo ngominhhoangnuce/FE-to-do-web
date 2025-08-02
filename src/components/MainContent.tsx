@@ -71,9 +71,9 @@ const MainContent: React.FC<MainContentProps> = ({
               </div>
 
               <div className="feature-item">
-                <strong>Tự động gửi email nhắc việc:</strong> Đến mỗi ngày, hệ
-                thống có thể tổng hợp các nhiệm vụ trong ngày hôm đó và gửi tới
-                email cá nhân mà bạn đã cài đặt sẵn.
+                <strong>Lưu trữ dữ liệu an toàn:</strong> Tất cả thông tin được
+                lưu trữ tại máy tính cá nhân của bạn thông qua localStorage, đảm bảo
+                riêng tư và bảo mật tuyệt đối.
               </div>
 
               <div className="feature-item">
@@ -171,11 +171,9 @@ const MainContent: React.FC<MainContentProps> = ({
               </div>
 
               <div className="feature-item">
-                <strong>Tự động gửi email nhắc việc:</strong> Đến mỗi ngày, hệ
-                thống có thể tổng hợp các nhiệm vụ trong ngày hôm đó và gửi tới
-                email cá nhân mà bạn đã cài đặt sẵn. (Chức năng này có thể tích
-                hợp bằng dịch vụ của bên thứ ba như EmailJS hoặc sử dụng cron với
-                máy chủ gửi mail nếu mở rộng về sau).
+                <strong>Báo cáo và thống kê:</strong> Theo dõi tiến độ công việc
+                qua các biểu đồ trực quan, giúp bạn nắm bắt được hiệu suất làm việc
+                và có những điều chỉnh phù hợp.
               </div>
 
               <div className="feature-item">
