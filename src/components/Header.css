@@ -11,7 +11,8 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  font-family: 'Inter', 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "Inter", "Poppins", "Roboto", -apple-system, BlinkMacSystemFont,
+    sans-serif;
   min-height: 70px;
 }
 
@@ -26,6 +27,14 @@
   font-family: inherit;
   letter-spacing: -0.5px;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.app-title {
+  color: white !important;
+  margin: 0 !important;
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
 }
 
 .header-center {
@@ -200,7 +209,7 @@
 
 .stat-item strong {
   font-weight: 600;
-  font-family: 'Inter', 'Poppins', 'Roboto', sans-serif;
+  font-family: "Inter", "Poppins", "Roboto", sans-serif;
 }
 
 /* Task Stats Styling */
@@ -294,15 +303,16 @@
     gap: 12px;
     align-items: stretch;
   }
-  
+
   .header-left,
   .header-center,
   .header-right {
     flex: none;
     justify-content: center;
   }
-  
+
   .header-left .app-title {
+    color: #ffffff !important;
     font-size: 1.3rem !important;
     text-align: center;
   }

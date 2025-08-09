@@ -1,0 +1,86 @@
+/* TaskList Component Styles */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pinned-tasks-section {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.08), rgba(245, 158, 11, 0.05));
+  border: 2px solid rgba(245, 158, 11, 0.3);
+  border-radius: 1rem;
+  padding: 20px;
+  position: relative;
+}
+
+.regular-tasks-section {
+  padding: 0;
+}
+
+.section-header {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid rgba(245, 158, 11, 0.2);
+}
+
+.pinned-tasks-section .section-header {
+  border-bottom-color: rgba(245, 158, 11, 0.3);
+}
+
+.regular-tasks-section .section-header {
+  border-bottom-color: #e9edf0;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #374151;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Inter', 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.pinned-tasks-section .section-title {
+  color: #92400e;
+}
+
+.pinned-tasks-section > div:not(.section-header) {
+  margin-bottom: 16px;
+}
+
+.pinned-tasks-section > div:last-child {
+  margin-bottom: 0;
+}
+
+.regular-tasks-section > div:not(.section-header) {
+  margin-bottom: 16px;
+}
+
+.regular-tasks-section > div:last-child {
+  margin-bottom: 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #6b7280;
+  font-size: 16px;
+  font-family: 'Inter', 'Poppins', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .task-list {
+    gap: 16px;
+  }
+  
+  .pinned-tasks-section {
+    padding: 16px;
+  }
+  
+  .section-title {
+    font-size: 16px;
+  }
+}

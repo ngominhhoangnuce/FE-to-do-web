@@ -156,6 +156,14 @@ function App(): React.ReactElement {
     setTasks(prev => prev.filter(task => task.id !== taskId));
   };
 
+  const handlePinTask = (taskId: string): void => {
+    setTasks(prev => prev.map(task => 
+      task.id === taskId 
+        ? { ...task, pinned: !task.pinned, updatedAt: new Date().toISOString() }
+        : task
+    ));
+  };
+
   // UI event handlers
   const handleShowTaskForm = (): void => {
     setEditingTask(null);
@@ -210,13 +218,20 @@ function App(): React.ReactElement {
       filteredTasks = filteredTasks.filter(task => task.status === filter);
     }
 
-    // Apply sorting
-    if (sortBy === 'priority') {
-      const priorityOrder = { urgent: 4, high: 3, medium: 2, low: 1 };
-      filteredTasks.sort((a, b) => priorityOrder[b.priority] - priorityOrder[a.priority]);
-    } else {
-      filteredTasks.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
-    }
+    // Apply sorting (pinned tasks always come first)
+    filteredTasks.sort((a, b) => {
+      // First sort by pinned status
+      if (a.pinned && !b.pinned) return -1;
+      if (!a.pinned && b.pinned) return 1;
+      
+      // Then apply the selected sorting
+      if (sortBy === 'priority') {
+        const priorityOrder = { urgent: 4, high: 3, medium: 2, low: 1 };
+        return priorityOrder[b.priority] - priorityOrder[a.priority];
+      } else {
+        return new Date(a.date).getTime() - new Date(b.date).getTime();
+      }
+    });
 
     return filteredTasks;
   };
@@ -261,6 +276,7 @@ function App(): React.ReactElement {
             onTaskUpdate={handleUpdateTask}
             onTaskDelete={handleDeleteTask}
             onTaskEdit={handleEditTask}
+            onTaskPin={handlePinTask}
             editingTask={editingTask}
             isTaskFormVisible={isTaskFormVisible}
             onTaskFormSubmit={handleTaskFormSubmit}

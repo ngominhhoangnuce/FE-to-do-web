@@ -25,6 +25,7 @@ const MainContent: React.FC<MainContentProps> = ({
   onTaskUpdate,
   onTaskDelete,
   onTaskEdit,
+  onTaskPin,
   editingTask,
   isTaskFormVisible,
   onTaskFormSubmit,
@@ -137,6 +138,7 @@ const MainContent: React.FC<MainContentProps> = ({
               onTaskUpdate={onTaskUpdate}
               onTaskDelete={onTaskDelete}
               onTaskEdit={onTaskEdit}
+              onTaskPin={onTaskPin}
             />
           </div>
         );

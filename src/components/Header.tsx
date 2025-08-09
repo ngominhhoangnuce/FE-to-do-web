@@ -8,13 +8,14 @@ import {
   AppstoreOutlined,
   ContainerOutlined 
 } from '@ant-design/icons';
+import { User } from '../services/api';
 import './Header.css';
 
 const { Header: AntHeader } = Layout;
 const { Title } = Typography;
 
 interface HeaderProps {
-  user?: any;
+  user?: User | null;
   onLogout?: () => void;
   onViewModeChange?: (viewMode: any) => void;
   currentViewMode?: any;
@@ -54,7 +55,7 @@ const Header: React.FC<HeaderProps> = ({
       <div className="header-content">
         <div className="header-left">
           <Title level={3} className="app-title">
-            📝 Note Todo
+            📝 Quản lí công việc hàng ngày
           </Title>
         </div>
 
@@ -106,7 +107,7 @@ const Header: React.FC<HeaderProps> = ({
                   className="user-button"
                   size="middle"
                 >
-                  {user.name || user.email || 'User'}
+                  {user.fullName || user.username || user.email || 'User'}
                 </Button>
               </Dropdown>
             )}

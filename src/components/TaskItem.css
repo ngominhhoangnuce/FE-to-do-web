@@ -42,6 +42,29 @@
   background: linear-gradient(90deg, #10b981, #059669);
 }
 
+.task-item.pinned {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(245, 158, 11, 0.05));
+  border-color: #f59e0b;
+  position: relative;
+}
+
+.task-item.pinned::before {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  width: 6px;
+}
+
+.task-item.pinned::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 20px;
+  height: 20px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border-radius: 50%;
+  opacity: 0.1;
+}
+
 .task-header {
   display: flex;
   justify-content: space-between;
@@ -184,6 +207,29 @@
 .edit-btn {
   color: #667eea;
   border-color: #667eea;
+}
+
+.pin-btn {
+  color: #f59e0b !important;
+  border-color: #f59e0b !important;
+}
+
+.pin-btn.ant-btn-primary {
+  background: #f59e0b !important;
+  color: white !important;
+  border-color: #f59e0b !important;
+}
+
+.pin-btn:hover {
+  background: #f59e0b !important;
+  color: white !important;
+  border-color: #d97706 !important;
+  transform: translateY(-1px);
+}
+
+.pin-btn.ant-btn-primary:hover {
+  background: #d97706 !important;
+  border-color: #d97706 !important;
 }
 
 .edit-btn:hover {

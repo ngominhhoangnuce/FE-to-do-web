@@ -7,14 +7,16 @@ import {
   DeleteOutlined,
   ExclamationCircleOutlined,
   FlagOutlined,
-  ClockCircleOutlined
+  ClockCircleOutlined,
+  PushpinOutlined,
+  PushpinFilled
 } from '@ant-design/icons';
 import { TaskItemProps } from '../types';
 import { PRIORITY_LABELS } from '../constants';
 import { Button } from 'antd';
 import './TaskItem.css';
 
-const TaskItem: React.FC<TaskItemProps> = ({ task, onUpdate, onDelete, onEdit }) => {
+const TaskItem: React.FC<TaskItemProps> = ({ task, onUpdate, onDelete, onEdit, onPin }) => {
   const handleToggleStatus = () => {
     const newStatus = task.status === 'completed' ? 'pending' : 'completed';
     onUpdate({ ...task, status: newStatus, updatedAt: new Date().toISOString() });
@@ -23,6 +25,12 @@ const TaskItem: React.FC<TaskItemProps> = ({ task, onUpdate, onDelete, onEdit })
   const handleEdit = () => {
     if (onEdit) {
       onEdit(task);
+    }
+  };
+
+  const handlePin = () => {
+    if (onPin) {
+      onPin(task.id);
     }
   };
 
@@ -37,7 +45,7 @@ const TaskItem: React.FC<TaskItemProps> = ({ task, onUpdate, onDelete, onEdit })
   };
 
   return (
-    <div className={`task-item ${task.status === 'completed' ? 'completed' : ''}`}>
+    <div className={`task-item ${task.status === 'completed' ? 'completed' : ''} ${task.pinned ? 'pinned' : ''}`}>
       <div className="task-header">
         <div className="task-info">
           <div className={`task-title ${task.status === 'completed' ? 'completed' : ''}`}>
@@ -48,6 +56,15 @@ const TaskItem: React.FC<TaskItemProps> = ({ task, onUpdate, onDelete, onEdit })
                 <BorderOutlined style={{ fontSize: 20, color: '#d97706' }} />
               )}
             </button>
+            {task.pinned && (
+              <PushpinFilled 
+                style={{ 
+                  fontSize: 16, 
+                  color: '#f59e0b', 
+                  marginRight: 8 
+                }} 
+              />
+            )}
             {task.title}
             <span className={`priority-badge priority-${task.priority}`}>
               <FlagOutlined style={{ fontSize: 12 }} />
@@ -106,6 +123,16 @@ const TaskItem: React.FC<TaskItemProps> = ({ task, onUpdate, onDelete, onEdit })
         </div>
         
         <div className="task-actions">
+          <Button 
+            type={task.pinned ? "primary" : "default"}
+            icon={task.pinned ? <PushpinFilled /> : <PushpinOutlined />}
+            onClick={handlePin}
+            size="small"
+            className="task-action-btn pin-btn"
+            title={task.pinned ? "Bỏ ghim" : "Ghim công việc"}
+          >
+            {task.pinned ? "Bỏ ghim" : "Ghim"}
+          </Button>
           <Button 
             type="default" 
             icon={<EditOutlined />}

@@ -14,6 +14,7 @@ export interface Task {
   startTime?: string; // HH:mm format
   endDate?: string; // ISO date string for end date
   endTime?: string; // HH:mm format
+  pinned?: boolean; // true if task is pinned
 }
 
 // Task status enum
@@ -37,6 +38,7 @@ export interface TaskFormData {
   endDate?: string; // ISO date string for end date
   endTime?: string; // HH:mm format
   tags?: string[];
+  pinned?: boolean; // optional pin status for new tasks
 }
 
 // Dashboard statistics
@@ -89,6 +91,7 @@ export interface TaskListProps {
   onTaskUpdate: (task: Task) => void;
   onTaskDelete: (taskId: string) => void;
   onTaskEdit?: (task: Task) => void;
+  onTaskPin?: (taskId: string) => void; // new pin handler
   searchFilters?: SearchFilters;
 }
 
@@ -97,6 +100,7 @@ export interface TaskItemProps {
   onUpdate: (task: Task) => void;
   onDelete: (taskId: string) => void;
   onEdit?: (task: Task) => void;
+  onPin?: (taskId: string) => void; // new pin handler
 }
 
 export interface TaskFormProps {
@@ -142,6 +146,7 @@ export interface MainContentProps {
   onTaskUpdate: (task: Task) => void;
   onTaskDelete: (taskId: string) => void;
   onTaskEdit: (task: Task) => void;
+  onTaskPin?: (taskId: string) => void; // new pin handler
   editingTask: Task | null;
   isTaskFormVisible: boolean;
   onTaskFormSubmit: (taskData: TaskFormData) => void;
